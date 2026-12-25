@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run one lab's checks against a submission, inside the reference VM.
 #
-#   scripts/check-lab.sh <lab-dir> [submission-dir]
+#   env/scripts/check-lab.sh <lab-dir> [submission-dir]
 #
 #   <lab-dir>         lab directory containing check/guest-check.sh
 #   [submission-dir]  the student's submit/ directory
@@ -14,14 +14,14 @@
 # Mechanism: the guest boots headless, kl-autorun runs /share/autorun.sh,
 # which executes check/guest-check.sh with the submission at /share/submit
 # and powers off. We assert on the files the guest left behind — no serial
-# parsing, no expect scripting (same pattern as env/scripts/smoke-test.sh).
+# parsing, no expect scripting (same pattern as smoke-test.sh).
 #
 # Exit 0 iff the guest finished and reported zero FAIL lines.
 # Last stdout line is machine-readable:
 #   RESULT lab=<name> status=<pass|fail|error> passes=N fails=M
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 LAB_DIR="$(cd "${1:?usage: check-lab.sh <lab-dir> [submission-dir]}" && pwd)"
 SUBMIT_DIR="$(cd "${2:-$LAB_DIR/submit}" && pwd)"
 LAB_NAME="$(basename "$LAB_DIR")"

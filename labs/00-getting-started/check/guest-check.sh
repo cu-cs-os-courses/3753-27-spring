@@ -2,7 +2,7 @@
 # Basecamp 0 checks. Runs INSIDE the guest via the autorun channel.
 # $1 = submission directory (mounted at /share/submit).
 # Prints one "PASS <name>" or "FAIL <name>" line per check; the harness
-# (scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
+# (env/scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
 SUBMIT="${1:-/share/submit}"
 
 r() { local name="$1"; shift; if "$@" >/dev/null 2>&1; then echo "PASS $name"; else echo "FAIL $name"; fi }

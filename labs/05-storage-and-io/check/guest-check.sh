@@ -4,7 +4,7 @@
 # module was built on the HOST by check/host-prep.sh and arrives at
 # /share/mod/char_driver.ko.
 # Prints one "PASS <name>" or "FAIL <name>" line per check; the harness
-# (scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
+# (env/scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
 SUBMIT="${1:-/share/submit}"
 MOD="${MOD:-/share/mod}"
 

@@ -2,7 +2,7 @@
 # Basecamp 2 checks. Runs INSIDE the guest via the autorun channel.
 # $1 = submission directory (mounted at /share/submit).
 # Prints one "PASS <name>" or "FAIL <name>" line per check; the harness
-# (scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
+# (env/scripts/check-lab.sh) counts FAIL lines and requires a CHECK-EXIT marker.
 #
 # Discipline: every experiment pins its spinners to CPU 0. Before Part 3
 # starts a SCHED_FIFO spinner, this script pins itself to CPU 1, so the

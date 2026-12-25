@@ -9,4 +9,4 @@ setup images smoke run:
 	$(MAKE) -C env $@
 
 check:
-	scripts/check-lab.sh labs/$(LAB)
+	env/scripts/check-lab.sh labs/$(LAB)
