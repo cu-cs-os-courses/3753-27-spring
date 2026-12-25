@@ -33,13 +33,13 @@ if [ -x /tmp/race ]; then
     lost=0
     for i in 1 2 3; do
         n="$(/tmp/race racy 2>/dev/null | sed -n 's/^COUNT=//p')"
-        [ -n "$n" ] && [ "$n" -gt 0 ] && [ "$n" -lt 800000 ] && lost=$((lost + 1))
+        [ -n "$n" ] && [ "$n" -gt 0 ] && [ "$n" -lt 8000000 ] && lost=$((lost + 1))
     done
     r racy-loses      test "$lost" -ge 2
     exact=0
     for i in 1 2 3; do
         n="$(/tmp/race locked 2>/dev/null | sed -n 's/^COUNT=//p')"
-        [ "x$n" = "x800000" ] && exact=$((exact + 1))
+        [ "x$n" = "x8000000" ] && exact=$((exact + 1))
     done
     r locked-exact    test "$exact" -eq 3
 else

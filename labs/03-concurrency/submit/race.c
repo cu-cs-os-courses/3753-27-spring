@@ -16,7 +16,7 @@
 #include <string.h>
 
 #define NTHREADS 4
-#define NITER    200000
+#define NITER    2000000
 
 long counter = 0;
 int use_lock = 0;
