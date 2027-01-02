@@ -98,6 +98,14 @@ if ! grep -q '^CHECK-EXIT' "$WORK/result.txt"; then
     exit 1
 fi
 
+# Score: checks that the released files already pass (setup, compiling, banned
+# tools) earn nothing when they pass, but count as a failed check when they fail.
+awk '
+    $2 ~ /^(boot|proc-mounted|gcc|sched-tools|report-present|no-(uname|nproc|ps|pstree|top|atomics)|.*-compiles|module-built|drv-unregistered)$/ && $1 == "PASS" { next }
+    $1 == "PASS" { p++ }
+    $1 == "FAIL" { f++ }
+    END { printf "SCORE %.1f of 80 for the checks, before any late penalty. report.md is worth the other 20 and is graded by hand.\n", p + f ? 80 * p / (p + f) : 0 }
+' "$WORK/result.txt"
 if [ "$fails" -eq 0 ]; then
     echo "RESULT lab=$LAB_NAME status=pass passes=$passes fails=$fails"
     trap - EXIT

@@ -38,7 +38,7 @@ last="$(printf '%s\n' "$PT" | tail -1)"
 r ptree-first     test "x$first" = "x$SP sleep S $$"
 r ptree-last      test "x$last" = "x1 systemd S 0"
 # Chain consistency: each line's PPID is the next line's PID.
-r ptree-chain     awk 'NR>1 && $1 != prev {bad=1} {prev=$4} END {exit bad+0}' <<<"$PT"
+r ptree-chain     awk 'NR>1 && $1 != prev {bad=1} {prev=$4} END {exit bad || NR < 2}' <<<"$PT"
 kill "$SP" 2>/dev/null
 
 # --- Part 2: spawn.c ---
