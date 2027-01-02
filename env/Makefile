@@ -3,8 +3,8 @@
 
 all: images
 
-setup:            ## one-time host setup (macOS)
-	scripts/host-setup-macos.sh
+setup:            ## one-time host setup (on Ubuntu/WSL, run scripts/host-setup-ubuntu.sh the first time: it installs make)
+	scripts/host-setup-$(if $(filter Darwin,$(shell uname)),macos,ubuntu).sh
 
 images:           ## build kernel + rootfs (in Docker)
 	scripts/build-all.sh

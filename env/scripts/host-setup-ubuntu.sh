@@ -1,11 +1,12 @@
 #!/bin/bash
-# One-time host setup for Ubuntu/Debian hosts. Installs QEMU and Docker,
+# One-time host setup for Ubuntu/Debian hosts, including Ubuntu on WSL2
+# (Windows). Installs make, QEMU, and Docker,
 # adds the user to the docker and kvm groups. Needs sudo; safe to re-run.
 set -euo pipefail
 
-echo "==> Installing qemu and docker"
+echo "==> Installing make, qemu, and docker"
 sudo apt-get update
-sudo apt-get install -y qemu-system-x86 docker.io
+sudo apt-get install -y make qemu-system-x86 docker.io
 
 echo "==> Adding $USER to the docker group"
 sudo usermod -aG docker "$USER"
@@ -22,7 +23,7 @@ if ! docker info >/dev/null 2>&1; then
     sudo docker info >/dev/null
     cat <<'EOF'
 NOTE: group changes take effect on next login. Log out and back in
-(or run 'newgrp docker'), then continue with: make images
+(on WSL, close this terminal and open a new one), then continue with: make images
 EOF
 else
     echo "==> Host setup complete. Next: make images"

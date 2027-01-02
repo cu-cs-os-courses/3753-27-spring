@@ -16,7 +16,10 @@ if [ ! -d "$SRC" ]; then
     echo "==> Downloading linux-$KERNEL_VERSION"
     wget -q --show-progress -O "$CACHE/linux-$KERNEL_VERSION.tar.xz" "$KERNEL_URL"
     echo "==> Extracting"
-    tar -C "$CACHE" -xf "$CACHE/linux-$KERNEL_VERSION.tar.xz"
+    # Extract aside, then rename: an interrupted run must not leave a partial $SRC.
+    rm -rf "$CACHE/extract"; mkdir "$CACHE/extract"
+    tar -C "$CACHE/extract" -xf "$CACHE/linux-$KERNEL_VERSION.tar.xz"
+    mv "$CACHE/extract/linux-$KERNEL_VERSION" "$SRC"
 fi
 
 cd "$SRC"

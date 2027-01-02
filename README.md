@@ -7,12 +7,14 @@ course site, <https://cu-cs-os-courses.github.io/base-camp-academy/>.
 
 ## Setup
 
-Every lab runs in a local VM on your laptop (macOS or Linux), built by
-[`env/`](env/README.md).
+Every lab runs in a local VM on your laptop (macOS, Linux, or Windows with
+WSL2), built by [`env/`](env/README.md).
 
 ```sh
 cd env
-make setup && make images && make smoke
+make setup                       # macOS
+scripts/host-setup-ubuntu.sh     # Ubuntu, or Ubuntu on WSL2
+make images && make smoke
 ```
 
 ## Labs

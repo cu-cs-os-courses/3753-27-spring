@@ -17,9 +17,9 @@ EOF
 fi
 
 echo "==> Installing qemu, colima, docker CLI"
-brew list qemu   >/dev/null 2>&1 || brew install qemu
-brew list colima >/dev/null 2>&1 || brew install colima
-brew list docker >/dev/null 2>&1 || brew install docker
+command -v qemu-system-x86_64 >/dev/null || brew install qemu
+command -v colima >/dev/null || brew install colima
+command -v docker >/dev/null || brew install docker   # Docker Desktop already provides one
 
 if ! colima status >/dev/null 2>&1; then
     echo "==> Starting colima (vz + Rosetta for fast amd64 containers)"

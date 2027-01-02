@@ -7,7 +7,17 @@ ENV_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 REPO_DIR="$(dirname "$ENV_DIR")"
 source "$ENV_DIR/config.sh"
 
-command -v docker >/dev/null || { echo "ERROR: docker not found. Run env/scripts/host-setup-macos.sh (or install docker) first."; exit 1; }
+command -v docker >/dev/null || { echo "ERROR: docker not found. Do the host setup in env/README.md first."; exit 1; }
+
+mem=$(docker info --format '{{.MemTotal}}' 2>/dev/null) && [ -n "$mem" ] && [ "$mem" -gt 0 ] || {
+    echo "ERROR: cannot reach Docker."
+    echo "On macOS, run 'colima start', then rerun."
+    echo "On Linux, log out and back in after the host setup (on WSL, open a new terminal), then rerun."
+    exit 1; }
+# The kernel link step is OOM-killed in colima's default 2 GiB VM; 4 GiB is enough.
+[ "$mem" -ge 3500000000 ] || {
+    echo "ERROR: Docker has only $((mem / 1048576)) MiB of memory; the kernel build needs 4 GiB."
+    echo "On macOS run 'colima stop && colima start --cpu 4 --memory 8', then rerun."; exit 1; }
 
 echo "==> Building container image ($DOCKER_IMAGE)"
 docker build --platform linux/amd64 -t "$DOCKER_IMAGE" "$ENV_DIR/docker"
@@ -47,6 +57,9 @@ build_rootfs() {
 }
 
 mkdir -p "$ENV_DIR/dist"
+docker run --rm --platform linux/amd64 -v "$ENV_DIR:/work/env:ro" "$DOCKER_IMAGE" \
+    test -f /work/env/config.sh || {
+    echo "ERROR: Docker cannot see $ENV_DIR. Move the repository under your home directory, then rerun."; exit 1; }
 target="${1:-all}"
 case "$target" in
     kernel) run_in_container build-kernel.sh ;;

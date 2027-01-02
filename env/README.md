@@ -12,8 +12,9 @@ macOS (Apple Silicon or Intel) and Linux hosts. The full flow (host setup →
 ## Quick start
 
 ```sh
-# 1. One-time host setup (macOS; installs qemu + colima via Homebrew)
-make setup
+# 1. One-time host setup
+make setup                       # macOS (installs qemu + colima via Homebrew)
+scripts/host-setup-ubuntu.sh     # Ubuntu, and Ubuntu on WSL2 (installs make, qemu, docker)
 
 # 2. Build kernel + rootfs images into dist/  (first run: ~30-60 min)
 make images
@@ -25,9 +26,11 @@ make smoke
 make run
 ```
 
-Linux (Ubuntu/Debian) hosts: run `scripts/host-setup-ubuntu.sh` instead of
-`make setup` (installs qemu + docker, adds you to the docker/kvm groups —
-re-login after the first run), then continue from step 2. On x86_64 with
+On Linux, `scripts/host-setup-ubuntu.sh` also adds you to the docker and kvm
+groups. Log out and back in after the first run, then continue from step 2.
+On Windows, install WSL2 with `wsl --install -d Ubuntu-24.04` in PowerShell,
+and do everything inside Ubuntu, including `git clone`, in your Linux home
+directory. After the host setup, close the Ubuntu terminal and open a new one. On x86_64 with
 `/dev/kvm`, the VM runs hardware-accelerated automatically.
 
 ## Using the VM
@@ -38,7 +41,7 @@ re-login after the first run), then continue from step 2. On x86_64 with
 | SSH | `ssh -p 2222 root@localhost` (password: see `config.sh`) |
 | Share a host dir | `SHARE=/some/dir ./run.sh` → appears at `/share` in guest |
 | Run a script at boot | put `autorun.sh` in the shared dir; output → `autorun.log`, exit code → `autorun.exit` |
-| Kernel debugging | `./run.sh -g` (VM waits, frozen), then **`scripts/gdb.sh`** in another terminal — runs gdb inside the amd64 build container, so no host gdb is needed on either platform; extra args pass through (`scripts/gdb.sh -ex 'break do_sys_openat2' -ex continue`). KASLR is off, so vmlinux symbols match runtime addresses |
+| Kernel debugging | `./run.sh -g` (VM waits, frozen), then **`scripts/gdb.sh`** in another terminal — runs gdb inside the amd64 build container, so no host gdb is needed on either platform; extra args pass through (`scripts/gdb.sh -ex 'hbreak do_sys_openat2' -ex continue`). KASLR is off, so vmlinux symbols match runtime addresses |
 | Tracing | tracefs at `/sys/kernel/tracing`, `bpftrace`, `trace-cmd` preinstalled |
 
 The **autorun channel** (9p share + `kl-autorun.service`) is the deterministic

@@ -15,7 +15,14 @@ source "$ENV_DIR/config.sh"
 BZIMAGE="$ENV_DIR/dist/bzImage"
 ROOTFS="$ENV_DIR/dist/rootfs.ext4"
 [ -f "$BZIMAGE" ] && [ -f "$ROOTFS" ] || { echo "ERROR: build artifacts missing. Run env/scripts/build-all.sh first."; exit 1; }
-command -v qemu-system-x86_64 >/dev/null || { echo "ERROR: qemu-system-x86_64 not found. Run env/scripts/host-setup-macos.sh first."; exit 1; }
+command -v qemu-system-x86_64 >/dev/null || { echo "ERROR: qemu-system-x86_64 not found. Do the host setup in env/README.md first."; exit 1; }
+
+# A second VM cannot bind the ssh port; say so instead of QEMU's cryptic error.
+if (exec 3<>"/dev/tcp/127.0.0.1/$SSH_FWD_PORT") 2>/dev/null; then
+    echo "ERROR: port $SSH_FWD_PORT is in use, most likely by another course VM. Leave that VM first (Ctrl-a x, or poweroff)."
+    echo "To find it: lsof -nP -iTCP:$SSH_FWD_PORT -sTCP:LISTEN"
+    exit 1
+fi
 
 # Accel: HVF only helps when the host is x86_64 (arch must match). On
 # Apple Silicon this is TCG — slower, but identical kernel behavior, which

@@ -18,6 +18,10 @@ command -v docker >/dev/null || {
     echo "host-prep: docker not found — lab 5's module build needs Docker running (see the Lab05 tutorial)"
     exit 1
 }
+docker info >/dev/null 2>&1 || {
+    echo "host-prep: cannot reach Docker — on macOS run 'colima start', on Linux start the docker service, then rerun"
+    exit 1
+}
 docker image inspect "$DOCKER_IMAGE" >/dev/null 2>&1 || {
     echo "host-prep: build container image missing — run 'cd env && make images' first"
     exit 1
