@@ -2,7 +2,7 @@
 
 
 The six labs (Basecamps) of CSCI 3753 Operating Systems at the University
-of Colorado Boulder. Each lab's specification is its walkthrough on the
+of Colorado Boulder. Each lab's specification is its tutorial on the
 course site, <https://cu-cs-os-courses.github.io/base-camp-academy/>.
 
 ## Setup
